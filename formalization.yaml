@@ -1,0 +1,98 @@
+version: "v0.4"
+project:
+  name: A proof of the Gyárfás-Sumner-conjecture
+  description: |-
+    We have been working on the Gyárfás–Sumner conjecture since October 2026 with the help of large language models (LLMs), making steady progress along the way. We would like to stress that while we provided high-level guidance, all new ideas in the proof are due to the LLMs we used.
+
+    What we make available here is, for the time being, only a Lean certificate demonstrating the existence of a formal proof of the conjecture. We are committed to digesting the proof, preparing our own human-written exposition and making it public, as well as to giving talks on the proof in the coming months.
+
+    — Jedrzej Hodor, Freddie Illingworth, Piotr Micek and Raphael Steiner
+
+    For every finite tree T and every positive integer k there is a number c such that every finite simple graph of clique number at most k with no induced copy of T admits a proper colouring with c colours.
+  authors: [Jedrzej Hodor, Freddie Illingworth, Piotr Micek, Raphael Steiner]
+  responsible_maintainers: [Raphael Steiner]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.CO]
+  msc2020: [05C15, 05C05, 05C75]
+
+sources:
+  - title: The Gyárfás–Sumner conjecture
+    authors: [Jedrzej Hodor, Freddie Illingworth, Piotr Micek, Raphael Steiner]
+    type: unpublished manuscript
+    id: "sha256:03c583cea4967bccfd84b450c5a1559179963eecba66313b56986a34099fa068"
+    relationship: formalizes
+    note: "Theorem 1 of the authors’ AI-generated manuscript. The source is private."
+  - title: On Ramsey covering-numbers
+    authors: [András Gyárfás]
+    id: https://www.renyi.hu/~gyarfas/Cikkek/05_Gyarfas_OnRamseyCoveringNumbers.pdf
+    relationship: background
+    note: "Question 3 (1975) asks the forest version. Every finite forest is an induced subgraph of a tree."
+  - title: Subtrees of a graph and the chromatic number
+    authors: [David P. Sumner]
+    location: The Theory and Applications of Graphs, Wiley, 1981, pp. 557–576.
+    relationship: background
+  - title: A Note on the Gyárfás–Sumner Conjecture
+    authors: [Tung Nguyen, Alex Scott, Paul Seymour]
+    id: https://doi.org/10.1007/s00373-024-02754-z
+    relationship: background
+    note: >-
+      Conjecture 1.1 forbids a clique of size k+1. The path-induced conclusion
+      in Theorem 1.2 is weaker than the induced conclusion required here.
+  - title: Radius two trees specify χ-bounded classes
+    authors: [H. A. Kierstead, S. G. Penrice]
+    id: https://doi.org/10.1002/jgt.3190180203
+    relationship: background
+    note: "The radius-two case."
+  - title: Polylogarithmic bound for the Gyárfás-Sumner conjecture
+    authors: [Martin Bierbaumer, Matija Bucić]
+    id: https://arxiv.org/abs/2611.06699
+    relationship: background
+    note: "This bound depends on the order of the host graph. Here c depends only on T and k."
+
+related_formalizations:
+  - id: https://github.com/google-deepmind/formal-conjectures/blob/d8d031d4998c78575159ccab9a7a9e95ce043883/FormalConjectures/Wikipedia/GyarfasSumnerConjecture.lean
+    relationship: adapts
+    note: >-
+      GSProof/Reference.lean takes the predicate and theorem type from Formal
+      Conjectures under Apache-2.0. GS.compatibility proves equivalence with
+      the function formulation. No upstream proof is imported.
+  - id: https://github.com/yooeonwoo/gyarfas-sumner-conjecture-lean
+    relationship: independent
+    note: "Eonwoo Yoo’s development treats paths and trees of radius at most two."
+
+status:
+  scope: >-
+    GS.gyarfas_sumner covers every finite tree, including a single vertex, and
+    all finite simple hosts, including the empty graph. No growth rate for the
+    bound is asserted.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+
+automation:
+  methods:
+    - method: other
+      tool_setup: >-
+        The authors provided high-level guidance. They attribute all new
+        ideas in the proof to the large language models used since October 2026.
+        The individual models and run details for this stage are unreported.
+    - method: agent
+      models: [GPT-6]
+      framework: OpenAI Codex
+      tool_setup: >-
+        AI agents generated the Lean proofs from the manuscript, adapted
+        intermediate arguments, compiled the code and checked the statement.
+        The authors supplied the manuscript and directed the formalization.
+fidelity:
+  divergences: >-
+    The theorem has the same hypotheses and conclusion as Theorem 1.
+    The proof uses integer weights for sampling and specializes auxiliary
+    measure and marking arguments to the cases needed.
+review:
+  status: agent-reviewed
+  notes: >-
+    The statement was checked against explicit definitions in GS.Expanded.paper_iff
+    and against the clique-threshold formulation in GS.forcing_iff.
+    Human study of the argument is ongoing. No priority or peer-review claim is made.
